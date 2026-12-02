@@ -1,0 +1,26 @@
+{block title}Moje předměty{/block}
+{block content}
+<h1 class="h3 mb-3">Moje studované předměty</h1>
+
+<table class="table table-striped bg-white shadow-sm">
+    <thead>
+        <tr>
+            <th>Zkratka</th>
+            <th>Název</th>
+            <th>Kredity</th>
+            <th>Rozsah (P/C)</th>
+            <th>Ukončení</th>
+            <th>Anotace</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr n:foreach="$subjects as $s">
+            <td><strong>{$s->zkratka_predmetu}</strong></td>
+            <td>{$s->nazev}</td>
+            <td>{$s->pocet_kreditu}</td>
+            <td>{$s->pocet_hodin_prednasek} / {$s->pocet_hodin_cviceni}</td>
+            <td><span class="badge bg-secondary">{$s->ukonceni}</span></td>
+            <td>{$s->anotace}</td>
+        </tr>
+    </tbody>
+</table>

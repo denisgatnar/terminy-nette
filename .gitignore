@@ -1,0 +1,9 @@
+/vendor/
+/node_modules/
+/temp/*
+!/temp/.htaccess
+/log/*
+!/log/.htaccess
+/config/local.neon
+.DS_Store
+.env

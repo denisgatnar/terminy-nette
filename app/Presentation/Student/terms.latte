@@ -1,0 +1,48 @@
+{block title}Vypsané termíny{/block}
+{block content}
+<h1 class="h3 mb-3">Vypsané termíny pro moje předměty</h1>
+
+<table class="table table-striped bg-white shadow-sm align-middle">
+    <thead>
+        <tr>
+            <th>Předmět</th>
+            <th>Datum a čas</th>
+            <th>Místnost</th>
+            <th>Pedagog</th>
+            <th>Obsazenost</th>
+            <th>Poznámka</th>
+            <th class="text-end">Stav / Akce</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr n:foreach="$terms as $t">
+            <td><strong>{$t->zkratka_predmetu}</strong> – {$t->nazev_predmetu}</td>
+            <td>{$t->datum_cas|date:'d.m.Y H:i'}</td>
+            <td>{$t->zkratka_mistnosti}</td>
+            <td>{$t->pedagog_jmeno}</td>
+            <td>{$t->pocet_prihlasenych} / {$t->max_pocet_prihlasenych}</td>
+            <td>{$t->poznamka}</td>
+            <td class="text-end text-nowrap">
+                {if $t->datum_cas <= $now}
+                    {if $t->je_prihlasen}
+                        <span class="badge bg-info text-dark">
+                            Proběhl – {$t->vysledek_popis ?? 'čeká na hodnocení'}
+                        </span>
+                    {else}
+                        <span class="badge bg-secondary">Proběhl</span>
+                    {/if}
+                {elseif $t->je_prihlasen}
+                    <a class="btn btn-sm btn-outline-danger"
+                       n:href="unregister! $t->id_terminu">Odhlásit se</a>
+                {elseif $t->ma_jiny_platny_termin}
+                    <span class="badge bg-warning text-dark">Jste již přihlášený/á na jiný termín</span>
+                {elseif $t->pocet_prihlasenych >= $t->max_pocet_prihlasenych}
+                    <span class="badge bg-danger">Plně obsazeno</span>
+                {else}
+                    <a class="btn btn-sm btn-success"
+                       n:href="register! $t->id_terminu">Přihlásit se</a>
+                {/if}
+            </td>
+        </tr>
+    </tbody>
+</table>

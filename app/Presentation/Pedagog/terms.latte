@@ -1,0 +1,44 @@
+{block title}Moje termíny{/block}
+{block content}
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Moje termíny</h1>
+    <a class="btn btn-primary" n:href="createTerm">+ Vypsat nový termín</a>
+</div>
+
+<table class="table table-striped bg-white shadow-sm align-middle">
+    <thead>
+				<tr>
+					<th>Předmět</th>
+					<th>Datum a čas</th>
+					<th>Místnost</th>
+					<th>Pedagog</th>
+					<th>Přihlášeno / Max</th>
+					<th>Poznámka</th>
+					<th class="text-end">Akce</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr n:foreach="$terms as $t">
+					<td><strong>{$t->zkratka_predmetu}</strong> – {$t->nazev_predmetu}</td>
+					<td>{$t->datum_cas|date:'d.m.Y H:i'}</td>
+					<td>{$t->zkratka_mistnosti} ({$t->popis_mistnosti})</td>
+					<td>{$t->pedagog_jmeno}</td>
+					<td>{$t->pocet_prihlasenych} / {$t->max_pocet_prihlasenych}</td>
+					<td>{$t->poznamka}</td>
+					<td class="text-end text-nowrap">
+						{if $t->kod_pedagoga === $user->getId()}
+							{if $t->datum_cas > $now}
+								<a class="btn btn-sm btn-outline-primary" n:href="editTerm $t->id_terminu">Upravit</a>
+							{else}
+								<a class="btn btn-sm btn-outline-success" n:href="grading $t->id_terminu">Hodnotit</a>
+							{/if}
+							<a class="btn btn-sm btn-outline-danger"
+							   n:href="deleteTerm! $t->id_terminu"
+							   onclick="return confirm('Opravdu chcete smazat tento termín?');">Smazat</a>
+						{else}
+							<span class="badge bg-secondary">Cizí termín</span>
+						{/if}
+					</td>
+				</tr>
+			</tbody>
+</table>

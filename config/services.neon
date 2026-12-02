@@ -1,0 +1,13 @@
+services:
+    - App\Core\RouterFactory::createRouter
+    - App\Model\Authenticator
+
+
+search:
+    -
+        in: %appDir%
+        classes:
+            - *Facade
+            - *Factory
+            - *Repository
+            - *Service
