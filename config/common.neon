@@ -10,10 +10,7 @@ application:
 	mapping: App\Presentation\*\**Presenter
 
 
-database:
-	dsn: 'mysql:host=127.0.0.1;dbname=terminy_nette'
-	user: 'test'
-	password: '/u/7UpvK.1Ny1oJt'
+
 
 
 latte:
